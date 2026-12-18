@@ -35,7 +35,7 @@ const features = [
     title: "An honest weekly review",
     text: "See where your focus went, without streaks, guilt or leaderboards.",
     icon: "M4 19V9m6 10V5m6 14v-7m4 7H2",
-    wide: true,
+    full: true,
   },
 ];
 
@@ -52,7 +52,7 @@ function Card({ f, i }: { f: (typeof features)[number]; i: number }) {
   };
 
   return (
-    <Reveal delay={i * 0.06} className={f.wide ? "md:col-span-2" : ""}>
+    <Reveal delay={i * 0.06} className={"full" in f && f.full ? "md:col-span-3" : "wide" in f && f.wide ? "md:col-span-2" : ""}>
       <div
         ref={ref}
         onPointerMove={onMove}

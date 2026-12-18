@@ -128,7 +128,7 @@ export default function Pricing() {
               <p className="mt-1 h-5 text-xs text-soft">
                 {p.monthly === 0 ? "Free forever" : yearly ? `Billed yearly, $${p.yearly * 12}` : "Billed monthly"}
               </p>
-              <ul className="mt-7 space-y-3 text-sm">
+              <ul className="mt-7 flex-1 space-y-3 text-sm">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-3 text-mist">
                     <svg viewBox="0 0 16 16" className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden>
