@@ -83,9 +83,9 @@ html.lenis body {
 
 .display {
   font-family: var(--font-sans);
-  font-weight: 700;
-  font-variation-settings: "wdth" 78, "opsz" 96;
-  letter-spacing: -0.045em;
+  font-weight: 650;
+  font-variation-settings: "wdth" 80, "opsz" 96;
+  letter-spacing: -0.018em;
   line-height: 0.86;
 }
 
