@@ -139,20 +139,26 @@ export default function Closing() {
         </a>
       </div>
 
-      <p aria-hidden className="display flex select-none justify-between overflow-hidden px-3 pb-2 text-[31vw] leading-[0.78] text-paper">
+      <motion.p
+        aria-hidden
+        className="display flex select-none justify-between overflow-hidden px-3 pb-2 text-[31vw] leading-[0.78] text-paper"
+        initial={reduce ? false : "hidden"}
+        whileInView="show"
+        viewport={{ once: true, amount: 0.2 }}
+      >
         {"AERIS".split("").map((l, i) => (
           <motion.span
             key={i}
             className="inline-block"
-            initial={reduce ? false : { y: "100%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true, margin: "0px 0px -5% 0px" }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.07 }}
+            variants={{
+              hidden: { y: "100%" },
+              show: { y: "0%", transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: i * 0.07 } },
+            }}
           >
             {l}
           </motion.span>
         ))}
-      </p>
+      </motion.p>
     </footer>
   );
 }

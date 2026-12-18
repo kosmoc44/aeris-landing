@@ -117,7 +117,7 @@ export default function Features() {
 
   if (!pin) {
     return (
-      <section id="features" aria-label="Features" className="px-5 py-24 sm:px-8">
+      <section id="features" ref={section} aria-label="Features" className="px-5 py-24 sm:px-8">
         {intro}
         <div className="mt-12 space-y-4">
           {features.map((f, i) => (

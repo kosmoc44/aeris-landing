@@ -23,7 +23,7 @@ function Device({ step, local }: { step: number; local: number }) {
   const typed = step === 0 ? intention.slice(0, Math.ceil(intention.length * Math.min(1, local * 1.6))) : intention;
 
   return (
-    <div className="relative flex aspect-[4/5] w-[min(78vw,400px)] flex-col justify-between overflow-hidden rounded-[32px] bg-ink p-6 text-paper shadow-[0_40px_80px_-40px_rgb(15_16_13/0.6)] min-[900px]:w-[min(34vw,440px)]">
+    <div className="relative flex aspect-[4/5] w-[min(62vw,360px)] flex-col justify-between overflow-hidden rounded-[32px] bg-ink p-6 text-paper shadow-[0_40px_80px_-40px_rgb(15_16_13/0.6)] min-[900px]:w-[min(34vw,440px)]">
       <div className="flex items-center justify-between">
         <span className="label text-fog">Aeris · today</span>
         <AnimatePresence mode="wait">
@@ -57,12 +57,12 @@ function Device({ step, local }: { step: number; local: number }) {
         </svg>
         {step === 3 ? (
           <div className="text-center">
-            <p className="text-5xl font-medium tracking-tight">3h 40m</p>
+            <p className="text-4xl font-medium tracking-tight sm:text-5xl">3h 40m</p>
             <p className="label mt-1 text-fog">focused today*</p>
           </div>
         ) : (
           <div className="text-center">
-            <p className="text-5xl font-medium tracking-tight tabular-nums sm:text-6xl">
+            <p className="text-4xl font-medium tracking-tight tabular-nums sm:text-5xl min-[900px]:text-6xl">
               {pad(secs / 60)}:{pad(secs % 60)}
             </p>
             <p className="label mt-1 text-fog">{step === 2 ? "break" : "focus"}</p>
@@ -101,18 +101,34 @@ export default function Session() {
       </div>
 
       <div className="grid min-[900px]:grid-cols-2 min-[900px]:gap-10">
-        <div className="sticky top-0 z-10 flex h-[62svh] items-center justify-center bg-paper min-[900px]:h-svh">
+        <div className="sticky top-0 z-10 flex h-svh flex-col items-center justify-center gap-14 bg-paper pt-14 min-[900px]:gap-0 min-[900px]:pt-0">
           <div className="relative">
             <Device step={state.step} local={state.local} />
             <div className="absolute -bottom-6 left-0 right-0 h-px bg-ink/15">
               <motion.div className="h-px bg-ink" style={{ width: bar }} />
             </div>
           </div>
+          {/* On phones the step text sits under the pinned device. */}
+          <div className="relative h-[9.5rem] w-[min(78vw,400px)] min-[900px]:hidden">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={state.step}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <span className="label text-ember">Step 0{state.step + 1}</span>
+                <p className="display mt-2 text-[9vw]">{steps[state.step].title}</p>
+                <p className="mt-2 text-base leading-relaxed text-ink/70">{steps[state.step].text}</p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
 
         <ol className="relative">
           {steps.map((s, i) => (
-            <li key={s.k} className="flex min-h-[80svh] flex-col justify-center py-10 min-[900px]:min-h-svh">
+            <li key={s.k} className="flex min-h-[60svh] flex-col justify-center py-10 max-[899px]:invisible min-[900px]:min-h-svh">
               <motion.div
                 animate={{ opacity: state.step === i ? 1 : 0.2 }}
                 transition={{ duration: 0.4 }}

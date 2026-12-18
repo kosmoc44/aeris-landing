@@ -91,7 +91,7 @@ export default function Nav() {
                   <motion.a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="display flex items-baseline gap-3 py-1 text-[15vw]"
+                    className="display flex items-baseline gap-3 pb-[0.12em] pt-1 text-[15vw]"
                     initial={{ y: "100%" }}
                     animate={{ y: "0%" }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.25 + i * 0.06 }}

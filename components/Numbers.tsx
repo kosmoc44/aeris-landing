@@ -47,7 +47,7 @@ export default function Numbers() {
             <p className="display text-[28vw] md:text-[12vw]">
               <Count to={s.to} decimals={s.decimals} suffix={s.suffix} />
             </p>
-            <p className="mt-4 max-w-[22ch] text-lg text-ink/70">{s.label}</p>
+            <p className="mt-4 max-w-[34ch] text-lg text-ink/70">{s.label}</p>
           </motion.div>
         ))}
       </div>

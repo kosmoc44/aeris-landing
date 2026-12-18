@@ -47,11 +47,11 @@ function Row({ base, items }: { base: number; items: typeof quotes }) {
 
   const list = [...items, ...items];
   return (
-    <div className="overflow-hidden">
+    <div className="overflow-hidden py-[0.12em] text-[11vw] md:text-[6.5vw]">
       <motion.div className="flex w-max gap-14 pr-14" style={{ x: tx }}>
         {list.map((t, i) => (
           <figure key={i} className="flex shrink-0 items-baseline gap-5" aria-hidden={i >= items.length}>
-            <blockquote className="serif-i whitespace-nowrap text-[11vw] leading-none md:text-[6.5vw]">“{t.q}”</blockquote>
+            <blockquote className="serif-i whitespace-nowrap text-[1em] leading-[1.15]">“{t.q}”</blockquote>
             <figcaption className="label whitespace-nowrap text-stone">
               {t.n} <span className="text-ember">(fictional)</span>
             </figcaption>

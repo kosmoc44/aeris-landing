@@ -79,7 +79,7 @@ export default function Pricing() {
 
               <div className="mt-10 flex items-end gap-2">
                 <span className="display text-[22vw] md:text-[7vw]">$</span>
-                <span className="relative inline-block h-[0.86em] overflow-hidden display text-[22vw] md:text-[7vw]">
+                <span className="relative inline-block h-[0.86em] overflow-hidden pr-[0.06em] display text-[22vw] md:text-[7vw]">
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span
                       key={price}
