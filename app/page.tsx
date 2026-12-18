@@ -1,27 +1,31 @@
+import Preloader from "@/components/Preloader";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
+import Manifesto from "@/components/Manifesto";
 import Features from "@/components/Features";
-import HowItWorks from "@/components/HowItWorks";
-import Testimonials from "@/components/Testimonials";
+import Session from "@/components/Session";
+import Numbers from "@/components/Numbers";
+import Voices from "@/components/Voices";
 import Pricing from "@/components/Pricing";
 import Faq from "@/components/Faq";
-import Signup from "@/components/Signup";
-import Footer from "@/components/Footer";
+import Closing from "@/components/Closing";
 
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Nav />
       <main id="main">
         <Hero />
+        <Manifesto />
         <Features />
-        <HowItWorks />
-        <Testimonials />
+        <Session />
+        <Numbers />
+        <Voices />
         <Pricing />
         <Faq />
-        <Signup />
       </main>
-      <Footer />
+      <Closing />
     </>
   );
 }
