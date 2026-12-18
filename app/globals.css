@@ -9,9 +9,9 @@
   --color-ember-soft: #ffb08f;
   --color-stone: #8a867c;
   --color-fog: #b9b4a9;
-  --font-sans: var(--font-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
-  --font-mono: var(--font-jet), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -83,16 +83,18 @@ html.lenis body {
 
 .display {
   font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: -0.055em;
+  font-weight: 700;
+  font-variation-settings: "wdth" 78, "opsz" 96;
+  letter-spacing: -0.045em;
   line-height: 0.86;
 }
 
 .serif-i {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: 300;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.03em;
 }
 
 @keyframes marquee {
@@ -133,4 +135,16 @@ html.lenis body {
 @keyframes scrollcue {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
+}
+
+/* sound button bars */
+@keyframes sound-bar {
+  0%, 100% { height: 3px; }
+  50% { height: 12px; }
+}
+.sound-bar {
+  animation: sound-bar 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sound-bar { animation: none; height: 8px; }
 }

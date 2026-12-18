@@ -1,28 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Newsreader, DM_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import "./globals.css";
 
-const tight = Inter_Tight({
+// Bricolage Grotesque: a grotesque with a width axis, used for headlines and text.
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-tight",
+  axes: ["opsz", "wdth"],
+  variable: "--font-bricolage",
   display: "swap",
 });
 
-const instrument = Instrument_Serif({
+// Newsreader italic: the editorial accent words.
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument",
+  style: ["italic"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const jet = JetBrains_Mono({
+// DM Mono: small labels.
+const mono = DM_Mono({
   subsets: ["latin"],
   weight: ["400"],
-  variable: "--font-jet",
+  variable: "--font-dm-mono",
   display: "swap",
 });
 
@@ -45,7 +48,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${tight.variable} ${instrument.variable} ${jet.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${newsreader.variable} ${mono.variable}`}>
       <body className="grain min-h-dvh">
         <a
           href="#main"
